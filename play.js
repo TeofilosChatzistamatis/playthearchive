@@ -1,13 +1,17 @@
 {
-let N=+kv('hoax-size','4')===3?3:4,lvl=+kv('hoax-level','2');if(![0,1,2,3].includes(lvl))lvl=2;
+let N=+kv('hoax-size','3')===4?4:3,lvl=+kv('hoax-level','2');if(![0,1,2,3].includes(lvl))lvl=2;
 let cells,own,turn,first='O',over,log,age={},tick=0,busy=0,atk,wins={me:0,ed:0},lines=[],open=null,last=null,due=false;
 try{const w=JSON.parse(kv('hoax-score','null'));if(w&&w.me>=0&&w.ed>=0)wins=w}catch(e){}
 const stamp=()=>two()?XM:mark(me.st);
 let on=false,jokers=0,earned=0,before=1,fresh1=[];
 const RS=['near','world','eu','na','as','so'];
 let reg=kv('hoax-region','near');if(!RS.includes(reg))reg='near';
+const old1=a=>a.sort((x,y)=>(age[x.id]||(got(x.id)?.5:0))-(age[y.id]||(got(y.id)?.5:0)));
 const old=a=>shuffle([...a]).sort((x,y)=>(age[x.id]||0)-(age[y.id]||0));
+const EASY='emu diar alca vasa rope coop pope tita earh chol turk prin rhin tych flan mola anas mary'.split(' ').map(i=>S.find(c=>c.id===i));
+let rounds=+kv('hoax-rounds','0')||0;
 function deal(n,not=[]){
+  if(reg==='near'&&rounds<2){if(!not.length)put('hoax-rounds',++rounds);tick++;const g=old1(EASY.filter(c=>!not.includes(c))).slice(0,n);g.forEach(c=>age[c.id]=tick);return shuffle(g)}
   const all=S.filter(c=>!not.includes(c)),key=reg==='near'?home:reg;
   let g;
   if(reg==='world')g=old(all).slice(0,n);
@@ -38,13 +42,13 @@ function draw(){
     ?`<button class="sq ${own[i]}${hit.has(i)?' win':''}${last&&last.i===i?' new':''}" data-i="${i}" ${mine&&atk[turn]&&own[i]!==turn?'':'disabled'} aria-label="${yr(c)}, ${tx(c)[0]}, ${t('taken',{p:own[i]})}">${own[i]==='X'?stamp():OM}<span>${yr(c)}</span></button>`
     :`<button class="sq" data-i="${i}" ${mine?'':'disabled'} aria-label="${yr(c)}, ${tx(c)[0]}">${svg(c.i)}<div><strong>${yr(c)}</strong><span>${tx(c)[0]}</span></div></button>`).join('');
   $('foe').className='foe'+(two()?' off':'');
-  $('foe').innerHTML=last?`<div><span class="tok ${last.m}">${last.m==='X'?XM:OM}</span><small>${t('last')}</small><b>${yr(last.c)}, ${tx(last.c)[1]}</b><span><i class="ok ${last.a===last.c.a?'y':'n'}" aria-hidden="true">${last.a===last.c.a?'✓':'✕'}</i>${t('says',{a:t(last.a)})} ${t(last.a===last.c.a?'osr':'osw')} ${t('s'+last.c.a)} ${t(last.m==='O'?last.stay?'stay':'ve':last.stay?'stay':'vy')}</span><button data-c="${last.c.id}">${t('src')}</button></div>`:'';
+  $('foe').innerHTML=last?`<div><span class="tok ${last.m}">${last.m==='X'?XM:OM}</span><small>${t('last')}</small><b>${tx(last.c)[5]}</b><span><i class="ok ${last.a===last.c.a?'y':'n'}" aria-hidden="true">${last.a===last.c.a?'✓':'✕'}</i>${t('says',{a:t(last.a)})} ${t(last.a===last.c.a?'osr':'osw')} ${t('s'+last.c.a)} ${t(last.m==='O'?last.stay?'stay':'ve':last.stay?'stay':'vy')}</span><button data-c="${last.c.id}">${t('src')}</button></div>`:'';
 }
 const fresh=()=>{const c=deal(1,cells)[0];cells.push(c);return c};
 function ask(i){
   const raid=!!own[i];if(raid){atk[turn]=false}
   const c=raid?fresh():cells[i];open={i,c,raid};
-  show(head(c)+hint(c)+`<p>${t(raid?'atk':'ask')}</p><div class="ans">${['T','F','U'].map(k=>`<button data-a="${k}">${t(k)}</button>`).join('')}</div>${jokers?`<button class="ghost" id="jk">${t('jok',{a:jokers})}</button>`:''}${defs()}`,'dh');
+  show(head(c)+hint(c)+`${raid?`<p>${t('atk')}</p>`:''}<div class="ans">${['T','F','U'].map(k=>`<button data-a="${k}">${t(k)}</button>`).join('')}</div>${jokers?`<button class="ghost" id="jk">${t('jok',{a:jokers})}</button>`:''}${defs()}`,'dh');
   if($('jk'))$('jk').onclick=()=>{jokers--;const w=shuffle(['T','F','U'].filter(k=>k!==c.a))[0];$('sheet').querySelector(`[data-a=${w}]`).disabled=true;$('jk').remove();$('dh').focus()};
   $('sheet').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>settle(i,b.dataset.a,c,raid));
 }
@@ -56,7 +60,7 @@ function settle(i,a,c,raid){
   last=!two()&&by==='O'?{i,c,a,m,stay:raid&&!ok}:null;draw();
   if(last){$('foe').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(over){const id=busy;due=true;setTimeout(()=>{if(id===busy&&page==='play'&&due&&!$('dlg').open)result()},2600)}return}
   const v=raid&&!ok?t('stay'):two()?t('vp',{p:m}):t(m==='X'?'vy':'ve');
-  show(head(c)+`<div class="verdict ${ok?'G':'B'}">${t(ok?'gut':'oops')} ${t('s'+c.a)}</div>${ok?'':`<p>${t('mine',{a:t(a)})}</p>`}<p class="won"><span class="tok ${m}">${m==='X'?XM:OM}</span>${v}</p><p>${tx(c)[2]}</p>${more(c)}<button class="go" id="go">${t(over?'see':'cont')}</button>`,'go');
+  show(head(c)+quest(c)+`<div class="verdict ${ok?'G':'B'}">${t(ok?'gut':'oops')} ${t('s'+c.a)}</div>${ok?'':`<p>${t('mine',{a:t(a)})}</p>`}<p class="won"><span class="tok ${m}">${m==='X'?XM:OM}</span>${v}</p><p>${tx(c)[2]}</p>${more(c)}<button class="go" id="go">${t(over?'see':'cont')}</button>`,'go');
   $('go').onclick=()=>over?result():$('dlg').close();
 }
 function end(m){over=m;if(!two()&&m!=='='){wins[m==='X'?'me':'ed']++;put('hoax-score',JSON.stringify(wins));if(m==='X'){const p=N===4?30:15;earned+=p;me.x+=p;save();look()}}}
@@ -65,7 +69,7 @@ function result(){
   const n=k=>log.filter(l=>l.by===k&&l.ok).length,all=k=>log.filter(l=>l.by===k).length;
   const sum=two()?t('rp',{a:n('X'),b:n('O')}):t('right',{a:n('X'),b:all('X')});
   const sc=N===4?t(two()?'sp':'s2',{a:pts(own,'X'),b:pts(own,'O')}):'';
-  show(`<h2 id="dh" tabindex="-1">${res()}</h2>${sc?`<p><b>${sc}</b></p>`:''}<p>${sum}</p>${two()?'':`<p>${t('plus',{a:earned})}. ${t('lvl',{a:level()})}.${level()>before?' '+t('unl'):''}</p>`}${fresh1.length?`<h3>${t('new6')}</h3><div class="fps">${fresh1.map(c=>front(c)).join('')}</div>`:''}<div class="row"><button class="go" id="re">${t('again')}</button><button class="ghost" id="cp">${t('copy')}</button></div><ul class="tally">${log.map(l=>`<li><b>${t(l.c.a)}</b> ${yr(l.c)}, ${tx(l.c)[1]}</li>`).join('')}</ul>`,'dh');
+  show(`<h2 id="dh" tabindex="-1">${res()}</h2>${sc?`<p><b>${sc}</b></p>`:''}<p>${sum}</p>${two()?'':`<p>${t('plus',{a:earned})}. ${t('lvl',{a:level()})}.${level()>before?' '+t('unl'):''}</p>`}${fresh1.length?`<h3>${t('new6')}</h3><div class="fps">${fresh1.map(c=>front(c)).join('')}</div>`:''}<div class="row"><button class="go" id="re">${t('again')}</button><button class="ghost" id="cp">${t('copy')}</button></div><ul class="tally">${log.map(l=>`<li><b>${t(l.c.a)}</b> ${tx(l.c)[3]}. ${tx(l.c)[5]}</li>`).join('')}</ul>`,'dh');
   $('re').onclick=()=>{$('dlg').close();start()};
   $('cp').onclick=async()=>{
     const g=Array.from({length:N},(_,r)=>own.slice(r*N,r*N+N).map(x=>x==='X'?'🟦':x?'🟨':'⬜').join('')).join('\n');
@@ -98,7 +102,7 @@ $('again').onclick=start;
 $('reg').onchange=e=>{reg=e.target.value;put('hoax-region',reg);first='O';start()};
 $('size').onclick=e=>{const b=e.target.closest('button');if(b){N=+b.dataset.v;put('hoax-size',N);first='O';text();start()}};
 $('who').onclick=e=>{const b=e.target.closest('button');if(b){lvl=+b.dataset.v;put('hoax-level',lvl);first='O';text();start()}};
-window.wipe=()=>{wins={me:0,ed:0};if(window.dayDraw)dayDraw()};
+window.wipe=()=>{wins={me:0,ed:0};rounds=0;put('hoax-rounds','0');if(window.dayDraw)dayDraw()};
 redraw.push(()=>{text();if(on)draw()});text();
 window.gameOn=()=>{if(!on){on=true;start()}else next()};cells=[];own=[];lines=[];
 }

@@ -153,3 +153,5 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 .foe .ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;color:#fff;font:700 13px/1 sans-serif;margin-inline-end:6px;vertical-align:-3px}.foe .ok.y{background:#1d6b2c}.foe .ok.n{background:#b3261e}
 .sq.new{animation:ring 1.6s ease-out}@keyframes ring{0%,60%{outline:6px solid #ffc93c;outline-offset:3px}to{outline:6px solid transparent;outline-offset:3px}}
 .foe small{font-size:14px;font-weight:600}.defs{font-size:15px}.defs summary{font-size:15px;min-height:44px}
+
+.scene{font-size:18px;line-height:1.5}.quest{font-size:20px;line-height:1.35;font-weight:750}

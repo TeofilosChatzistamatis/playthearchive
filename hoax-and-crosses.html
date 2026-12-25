@@ -25,15 +25,15 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/app.webmanifest">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=2">
 </head>
 <body>
 <header><a class="brand" href="/" data-go="home">Play the Archive</a><button id="me"></button><label><span class="sr" data-t="lang">Language</span><select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="el">Ελληνικά</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="hi">हिन्दी</option><option value="zh">简体中文</option></select></label><nav class="nav"><a href="/daily" data-go="daily" data-t="nd">Daily files</a><a href="/hoax-and-crosses" data-go="play" aria-current="page">Hoax and Crosses</a><a href="/album" data-go="album" data-t="nab">Album</a></nav></header>
 <main data-p="play">
   <section class="intro">
     <h1>Hoax and Crosses</h1>
-    <p data-t="lead">Tic-tac-toe, except every square hides a story from the past. Decide if it is true, false or still unsolved.</p>
-    <p id="rule">Get it right and the square is yours. Get it wrong and your opponent takes it. Three squares next to each other in a line score a point, diagonals included. Each side may attack one enemy square per game. When every square is taken, the side with more points wins. If the points are level, the side with more squares wins.</p>
+    <p data-t="lead">Tic-tac-toe, except every square hides a story from the past. Each story comes with a question.</p>
+    <p id="rule">Get it right and the square is yours. Get it wrong and your opponent takes it. Three in a row wins.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
@@ -49,7 +49,7 @@
 </main>
 <dialog id="dlg" aria-labelledby="dh"><div class="sheet" id="sheet"></div></dialog>
 <footer><div><p data-t="f1">Stories are retold in our own words. Each answer links to a source, so you can check it yourself.</p><p data-t="f2">No cookies and no tracking. Your progress and settings stay in this browser.</p><nav><a href="https://chatzistamatis.de/" data-t="made">Made by Teofilos Chatzistamatis</a><a href="https://chatzistamatis.de/impressum.html">Impressum</a><a href="/privacy" data-t="pri">Privacy</a></nav></div></footer>
-<script src="/core.js"></script>
-<script src="/play.js"></script>
+<script src="/core.js?v=2"></script>
+<script src="/play.js?v=2"></script>
 </body>
 </html>
