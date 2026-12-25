@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-page="play">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoax and Crosses</title>
+<meta name="description" content="Tic-tac-toe with history. Decide if a strange story from the past is true, false or unsolved. Free, in nine languages, no sign-up.">
+<link rel="canonical" href="https://playthearchive.org/hoax-and-crosses">
+<link rel="alternate" hreflang="en" href="https://playthearchive.org/hoax-and-crosses">
+<link rel="alternate" hreflang="de" href="https://playthearchive.org/de-hoax-and-crosses">
+<link rel="alternate" hreflang="es" href="https://playthearchive.org/es-hoax-and-crosses">
+<link rel="alternate" hreflang="fr" href="https://playthearchive.org/fr-hoax-and-crosses">
+<link rel="alternate" hreflang="el" href="https://playthearchive.org/el-hoax-and-crosses">
+<link rel="alternate" hreflang="zh-Hans" href="https://playthearchive.org/zh-hoax-and-crosses">
+<link rel="alternate" hreflang="pt-BR" href="https://playthearchive.org/pt-hoax-and-crosses">
+<link rel="alternate" hreflang="id" href="https://playthearchive.org/id-hoax-and-crosses">
+<link rel="alternate" hreflang="hi" href="https://playthearchive.org/hi-hoax-and-crosses">
+<link rel="alternate" hreflang="x-default" href="https://playthearchive.org/hoax-and-crosses">
+<meta property="og:title" content="Hoax and Crosses">
+<meta property="og:description" content="Tic-tac-toe with history. Decide if a strange story from the past is true, false or unsolved. Free, in nine languages, no sign-up.">
+<meta property="og:url" content="https://playthearchive.org/hoax-and-crosses">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://playthearchive.org/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><a class="brand" href="/" data-go="home">Play the Archive</a><button id="me"></button><label><span class="sr" data-t="lang">Language</span><select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="el">Ελληνικά</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="hi">हिन्दी</option><option value="zh">简体中文</option></select></label><nav class="nav"><a href="/daily" data-go="daily" data-t="nd">Daily files</a><a href="/hoax-and-crosses" data-go="play" aria-current="page">Hoax and Crosses</a><a href="/album" data-go="album" data-t="nab">Album</a></nav></header>
+<main data-p="play">
+  <section class="intro">
+    <h1>Hoax and Crosses</h1>
+    <p data-t="lead">Tic-tac-toe, except every square hides a story from the past. Decide if it is true, false or still unsolved.</p>
+    <p id="rule">Get it right and the square is yours. Get it wrong and your opponent takes it. Three squares next to each other in a line score a point, diagonals included. Each side may attack one enemy square per game.</p>
+  </section>
+  <section class="play">
+    <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
+    <div class="case" id="board"></div>
+    <div class="under"><button class="solid" id="again" data-t="newb">New board</button><span class="chip" id="chip"></span></div>
+  </section>
+  <section class="opts">
+    <label class="set"><span data-t="reg">Stories from</span><select id="reg"></select></label>
+    <div class="set"><span id="lb" data-t="board">Board</span><div class="modes" role="group" aria-labelledby="lb" id="size"><button data-v="4" data-t="bl">Long, 4 × 4</button><button data-v="3" data-t="bq">Quick, 3 × 3</button></div></div>
+    <div class="set"><span id="lo" data-t="opp">Opponent</span><div class="modes" role="group" aria-labelledby="lo" id="who"><button data-v="1" data-t="o1">Computer, easy</button><button data-v="2" data-t="o2">Computer, medium</button><button data-v="3" data-t="o3">Computer, hard</button><button data-v="0" data-t="o4">Two people, one device</button></div></div>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dh"><div class="sheet" id="sheet"></div></dialog>
+<footer><div><p data-t="f1">Stories are retold in our own words. Each answer links to a source, so you can check it yourself.</p><p data-t="f2">No cookies and no tracking. Your progress and settings stay in this browser.</p><nav><a href="https://chatzistamatis.de/" data-t="made">Made by Teofilos Chatzistamatis</a><a href="https://chatzistamatis.de/impressum.html">Impressum</a><a href="/privacy" data-t="pri">Privacy</a></nav></div></footer>
+<script src="/core.js"></script>
+<script src="/play.js"></script>
+</body>
+</html>
