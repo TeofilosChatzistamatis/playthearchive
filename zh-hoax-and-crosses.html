@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">井字棋，但每个格子里都藏着一个历史故事。请判断它是真的、假的，还是至今未解。</p>
-    <p id="rule">答对，格子归你。答错，格子归对手。横、竖、斜每有相邻三格连成一线得一分。每局双方各可攻击一次对方的格子。</p>
+    <p id="rule">答对，格子归你。答错，格子归对手。横、竖、斜每有相邻三格连成一线得一分。每局双方各可攻击一次对方的格子。所有格子占满后，得分多的一方获胜。得分相同时，格子多的一方获胜。</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">新的一局</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

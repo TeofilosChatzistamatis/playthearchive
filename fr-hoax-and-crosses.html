@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">Un morpion où chaque case cache une histoire du passé. À vous de dire si elle est vraie, fausse ou toujours non résolue.</p>
-    <p id="rule">Bonne réponse, la case est à vous. Mauvaise réponse, elle va à l’adversaire. Trois cases qui se suivent en ligne rapportent un point, en diagonale aussi. Chaque camp peut attaquer une case adverse par partie.</p>
+    <p id="rule">Bonne réponse, la case est à vous. Mauvaise réponse, elle va à l’adversaire. Trois cases qui se suivent en ligne rapportent un point, en diagonale aussi. Chaque camp peut attaquer une case adverse par partie. Quand toutes les cases sont prises, le camp qui a le plus de points gagne. À égalité de points, c’est celui qui a le plus de cases.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">Nouvelle partie</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

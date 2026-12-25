@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">Tic-tac-toe, except every square hides a story from the past. Decide if it is true, false or still unsolved.</p>
-    <p id="rule">Get it right and the square is yours. Get it wrong and your opponent takes it. Three squares next to each other in a line score a point, diagonals included. Each side may attack one enemy square per game.</p>
+    <p id="rule">Get it right and the square is yours. Get it wrong and your opponent takes it. Three squares next to each other in a line score a point, diagonals included. Each side may attack one enemy square per game. When every square is taken, the side with more points wins. If the points are level, the side with more squares wins.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">New board</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

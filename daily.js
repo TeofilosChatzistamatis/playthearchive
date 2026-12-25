@@ -18,9 +18,10 @@ function dayDraw(f){
   }else{
     const c=q[shown],r=dd.r[shown];
     let h=`<p class="step">${t('of3',{a:shown+1})}</p>`+sheet(c,wait);
-    if(!r)h+=`<p>${t('ask')}</p><div class="ans">${['T','F','U'].map(k=>`<button data-a="${k}">${t(k)}</button>`).join('')}</div>`;
-    else if(!wait)h+=`<div class="verdict ${r[0]?'G':'X'}">${t(r[0]?'rok':'rno',{a:t(c.a)})}</div><p>${t('wy')}</p><div class="ans">${years(shown).map(y=>`<button data-y="${y.id}">${yr(y)}</button>`).join('')}</div>`;
-    else h+=`<div class="verdict ${r[1]?'G':'X'}">${t(r[1]?'yok':'yno',{a:yr(c)})}</div><p>${tx(c)[2]}</p>${more(c)}<button class="solid" id="dn">${t(shown===2?'see':'cont')}</button>`;
+    if(!wait)h+=hint(c);
+    if(!r)h+=`<p>${t('ask')}</p><div class="ans">${['T','F','U'].map(k=>`<button data-a="${k}">${t(k)}</button>`).join('')}</div>${defs()}`;
+    else if(!wait)h+=`<div class="verdict ${r[0]?'G':'B'}">${t(r[0]?'gut':'oops')} ${t('s'+c.a)}</div><p>${t('wy')}</p><div class="ans">${years(shown).map(y=>`<button data-y="${y.id}">${yr(y)}</button>`).join('')}</div>`;
+    else h+=`<div class="verdict ${r[1]?'G':'B'}">${t(r[1]?'yok':'yno',{a:yr(c)})}</div><p>${tx(c)[2]}</p>${more(c)}<button class="solid" id="dn">${t(shown===2?'see':'cont')}</button>`;
     box.innerHTML=h;
   }
   if(f)$('dq').focus({preventScroll:true}),$('dq').scrollIntoView({block:'nearest'});

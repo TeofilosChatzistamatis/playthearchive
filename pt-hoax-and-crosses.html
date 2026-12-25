@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">Jogo da velha, só que cada casa esconde uma história do passado. Diga se ela é verdadeira, falsa ou ainda sem solução.</p>
-    <p id="rule">Se acertar, a casa é sua. Se errar, ela vai para o adversário. Três casas seguidas em linha valem um ponto, também na diagonal. Cada lado pode atacar uma casa rival por partida.</p>
+    <p id="rule">Se acertar, a casa é sua. Se errar, ela vai para o adversário. Três casas seguidas em linha valem um ponto, também na diagonal. Cada lado pode atacar uma casa rival por partida. Quando todas as casas estiverem ocupadas, vence o lado com mais pontos. Em caso de empate, vence quem tiver mais casas.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">Nova partida</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

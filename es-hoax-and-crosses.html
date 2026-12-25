@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">Tres en raya, pero cada casilla esconde una historia del pasado. Decide si es verdadera, falsa o si sigue sin resolverse.</p>
-    <p id="rule">Si aciertas, la casilla es tuya. Si fallas, se la queda tu rival. Tres casillas seguidas en línea valen un punto, también en diagonal. Cada bando puede atacar una casilla rival por partida.</p>
+    <p id="rule">Si aciertas, la casilla es tuya. Si fallas, se la queda tu rival. Tres casillas seguidas en línea valen un punto, también en diagonal. Cada bando puede atacar una casilla rival por partida. Cuando no quedan casillas, gana el bando con más puntos. Si hay empate a puntos, gana quien tenga más casillas.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">Nueva partida</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

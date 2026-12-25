@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">Tic-tac-toe, tetapi setiap kotak menyimpan kisah dari masa lalu. Tentukan apakah kisah itu benar, salah, atau masih belum terpecahkan.</p>
-    <p id="rule">Jawaban benar, kotaknya milikmu. Jawaban salah, kotaknya untuk lawan. Tiga kotak berurutan dalam satu garis bernilai satu poin, termasuk diagonal. Setiap pihak boleh menyerang satu kotak lawan per permainan.</p>
+    <p id="rule">Jawaban benar, kotaknya milikmu. Jawaban salah, kotaknya untuk lawan. Tiga kotak berurutan dalam satu garis bernilai satu poin, termasuk diagonal. Setiap pihak boleh menyerang satu kotak lawan per permainan. Jika semua kotak sudah terisi, pihak dengan poin lebih banyak menang. Jika poinnya sama, pihak dengan kotak lebih banyak menang.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">Permainan baru</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

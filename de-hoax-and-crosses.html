@@ -33,11 +33,12 @@
   <section class="intro">
     <h1>Hoax and Crosses</h1>
     <p data-t="lead">Tic-Tac-Toe, nur dass hinter jedem Feld eine Geschichte aus der Vergangenheit steckt. Ist sie wahr, falsch oder bis heute ungeklärt?</p>
-    <p id="rule">Liegst du richtig, gehört das Feld dir. Liegst du falsch, bekommt es dein Gegner. Drei Felder direkt nebeneinander in einer Linie bringen einen Punkt, auch schräg. Jede Seite darf pro Spiel ein gegnerisches Feld angreifen.</p>
+    <p id="rule">Liegst du richtig, gehört das Feld dir. Liegst du falsch, bekommt es dein Gegner. Drei Felder direkt nebeneinander in einer Linie bringen einen Punkt, auch schräg. Jede Seite darf pro Spiel ein gegnerisches Feld angreifen. Sind alle Felder vergeben, gewinnt die Seite mit mehr Punkten. Bei Gleichstand gewinnt, wer mehr Felder hat.</p>
   </section>
   <section class="play">
     <div class="bar"><span id="turn" role="status"></span><b id="score"></b></div>
     <div class="case" id="board"></div>
+    <div class="foe" id="foe" role="status"></div>
     <div class="under"><button class="solid" id="again" data-t="newb">Neues Spiel</button><span class="chip" id="chip"></span></div>
   </section>
   <section class="opts">

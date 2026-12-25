@@ -9,14 +9,14 @@ Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) */
 @font-face{font-family:HindiHead;font-display:swap;unicode-range:U+900-97F,U+200C-200D;src:url(/khand.woff2) format('woff2')}
 
 /*FONTS*/
-:root{color-scheme:light dark;--bg:light-dark(#ffb3c1,#35101f);--ink:light-dark(#1c0f18,#ffe3e8);--case:light-dark(#1c0f18,#14070d);--card:light-dark(#fff,#ffe9ed);--cardink:#1c0f18;--x:#d5281b;--o:#1c3fd0;--soft:light-dark(#ff94a8,#4e1a2f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffb3c1,#35101f);--ink:light-dark(#1c0f18,#ffe3e8);--case:light-dark(#1c0f18,#14070d);--card:light-dark(#fff,#ffe9ed);--cardink:#1c0f18;--x:#1c3fd0;--o:#ffc93c;--focus:#1c3fd0;--soft:light-dark(#ff94a8,#4e1a2f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Anton,GreekHead,HindiHead,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit;text-underline-offset:3px}
 button{font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;min-height:48px;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :focus-visible{outline-color:#ffb3c1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -48,7 +48,7 @@ select{font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;min-height:48px;p
 .sq span{font-size:13px;font-weight:500;display:block}
 .sq:not(:disabled):hover{transform:translateY(-3px) rotate(-1deg)}
 .sq:disabled{cursor:default;opacity:1}
-.sq.X{background:var(--x);color:#fff}.sq.O{background:var(--o);color:#fff}
+.sq.X{background:var(--x);color:#fff}.sq.O{background:var(--o);color:#1c0f18}
 .sq.X svg,.sq.O svg{width:78%;animation:stamp .22s ease-out}
 .sq.win{box-shadow:0 0 0 4px #fff}
 @keyframes stamp{from{transform:scale(1.7);opacity:0}}
@@ -67,7 +67,7 @@ dialog::backdrop{background:rgb(28 15 24/.72)}
 .ans button{background:#1c0f18;color:#fff;padding:10px 4px}
 .ans button:hover{background:#4b2a40}
 .verdict{font:400 24px/1.15 Anton,GreekHead,HindiHead,Impact,sans-serif;padding:12px 14px;border-radius:8px;color:#fff}
-.verdict.X{background:var(--x)}.verdict.O{background:var(--o)}
+.verdict.B{background:#b3261e}
 .go{background:#1c0f18;color:#fff}
 .tally{display:grid;gap:8px;padding:0;margin:0;list-style:none}
 .tally li{padding-top:8px;border-top:1px solid #1c0f1833}
@@ -108,7 +108,7 @@ button.fp{width:100%}button.fp:hover{transform:translateY(-3px)}
 .fp svg{width:100%;height:92px}
 .fp strong{font:400 18px/1.15 Anton,GreekHead,HindiHead,Impact,sans-serif;overflow-wrap:anywhere;hyphens:auto}
 :lang(zh) .fp strong{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:800;line-height:1.3}:lang(hi) .fp strong{line-height:1.35}
-.vs{position:absolute;right:8px;top:44px;font:700 13px/1 "Libre Franklin",system-ui,sans-serif;color:#b3160c;border:2px solid;border-radius:4px;padding:5px 7px;transform:rotate(8deg);background:#fffdf7e6}
+.vs{position:absolute;right:8px;top:44px;font:700 13px/1 "Libre Franklin",system-ui,sans-serif;color:#1c3fd0;border:2px solid;border-radius:4px;padding:5px 7px;transform:rotate(8deg);background:#fffdf7e6}
 .gold .vs{background:#ffe08ae6}
 .fp.no{background:#1c0f1812;color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 35%,transparent);min-height:190px}
 .fp.no .fh{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}.fp.no .q{font:400 64px/1.3 Anton,Impact,sans-serif;text-align:center;opacity:.45}.fp.no small{align-self:end;font-size:13px;text-align:center}
@@ -129,7 +129,7 @@ button.fp{width:100%}button.fp:hover{transform:translateY(-3px)}
 @media(min-width:900px){.wall{grid-template-columns:7fr 5fr}.wday{grid-column:1/-1;grid-template-columns:5fr 6fr;column-gap:48px}.wday>*{grid-column:1}.wday .tabs{grid-column:2;grid-row:1/5;align-self:center}.tab svg{height:130px}.wgame{grid-template-columns:1fr 300px;grid-template-rows:auto auto 1fr;column-gap:24px}.wgame>*{grid-column:1}.wgame .case{grid-column:2;grid-row:1/4;align-self:start}.wgame .btn{align-self:end}}
 .day{max-width:640px}.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;font-weight:600}
 .dots{display:flex;gap:10px}.dots span{display:flex;gap:3px;padding:3px;border-radius:6px}.dots .now{box-shadow:0 0 0 2px var(--ink)}
-.dots i{width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font:700 15px/1 "Libre Franklin",sans-serif;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 45%,transparent)}.dots i.y{background:#1d6b2c;color:#fff;box-shadow:none}.dots i.n{background:var(--x);color:#fff;box-shadow:none}
+.dots i{width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font:700 15px/1 "Libre Franklin",sans-serif;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 45%,transparent)}.dots i.y{background:#1d6b2c;color:#fff;box-shadow:none}.dots i.n{background:#b3261e;color:#fff;box-shadow:none}
 #dbox{display:grid;gap:14px}.step{font-weight:600}
 .file{padding:16px;gap:12px}.file svg{height:150px}.file strong{font-size:clamp(25px,6.4vw,34px);outline-offset:6px}.file .fh{font-size:16px}.file .vs{font-size:17px;top:60px;right:16px}
 .day .ans button{font-size:16px}
@@ -142,3 +142,14 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 .legal h2{font-size:28px;margin-top:20px}.legal h3{font-size:19px;font-family:"Libre Franklin",sans-serif;font-weight:700}.legal p{max-width:68ch}
 @media(max-width:380px){.fps{grid-template-columns:1fr 1fr}}
 @media(max-width:370px){.ans{gap:5px}.ans button,.day .ans button{font-size:14px;padding:10px 2px;overflow-wrap:anywhere}}
+.ctx{background:#1c0f180f;border-radius:8px;padding:10px 12px;font-size:16px}.ctx b{display:block;font-size:14px}#dbox .ctx{background:#fffdf7;color:#1c0f18}
+.won{display:flex;gap:10px;align-items:center;font-weight:600}
+.tok{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;padding:5px}.tok svg{width:100%;height:100%}.tok.X{background:var(--x)}.tok.O{background:var(--o)}
+.foe{scroll-margin-bottom:12px;min-height:118px;margin-top:12px;display:grid;align-content:start}.foe:empty.off{display:none}
+.foe>div{background:#fff;color:#1c0f18;border-radius:8px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;line-height:1.4;animation:slide .25s ease-out}
+.foe b{overflow-wrap:anywhere}.foe .tok{grid-row:1/5}.foe button{justify-self:start;min-height:44px;padding:4px 0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.sq.new{box-shadow:0 0 0 4px #fff}
+@keyframes slide{from{transform:translateY(-8px);opacity:0}}
+.foe .ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;color:#fff;font:700 13px/1 sans-serif;margin-inline-end:6px;vertical-align:-3px}.foe .ok.y{background:#1d6b2c}.foe .ok.n{background:#b3261e}
+.sq.new{animation:ring 1.6s ease-out}@keyframes ring{0%,60%{outline:6px solid #ffc93c;outline-offset:3px}to{outline:6px solid transparent;outline-offset:3px}}
+.foe small{font-size:14px;font-weight:600}.defs{font-size:15px}.defs summary{font-size:15px;min-height:44px}
