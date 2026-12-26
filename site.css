@@ -137,6 +137,7 @@ button.fp{width:100%}button.fp:hover{transform:translateY(-3px)}
 .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .sets button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);display:grid;grid-template-columns:1fr auto;gap:8px;text-align:start;font-size:15px;align-items:center;align-content:space-between}
 .sets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.sets [aria-pressed=true] .meter{background:color-mix(in srgb,var(--bg) 30%,transparent)}.sets .meter{grid-column:1/-1;height:8px;border-radius:4px}
+.sets button>span{min-width:0;hyphens:auto;overflow-wrap:anywhere}
 .sets .gold,.sets .gold[aria-pressed=true]{background:#ffe08a;color:#1c0f18}
 details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}details summary::before{content:"+";font-size:22px;margin-inline-end:10px}details[open] summary::before{content:"−"}.sheet.in{padding:0 0 12px}
 .legal h2{font-size:28px;margin-top:20px}.legal h3{font-size:19px;font-family:"Libre Franklin",sans-serif;font-weight:700}.legal p{max-width:68ch}
