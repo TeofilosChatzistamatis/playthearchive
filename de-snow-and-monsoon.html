@@ -39,6 +39,9 @@ button{font:600 15px/1.2 LF,sans-serif;min-height:44px;border:0;border-radius:6p
 #card ul{margin:0;padding-left:20px;display:grid;gap:8px}#card a{color:#1c3fd0}#card button:disabled{opacity:.45}#ot{background:#e9e2d2;color:#1c0f18}
 #card{position:fixed;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 206px);transform:translateX(-50%);width:min(440px,calc(100% - 20px));max-height:calc(100dvh - 229px);overflow:auto;background:#fffdf7;border-radius:12px;padding:18px;z-index:5;display:grid;gap:10px;box-shadow:0 6px 30px #0006}#card h2{font:400 26px/1.1 Anton,sans-serif;margin:0;display:flex;gap:10px;align-items:center}#card h2 img{width:36px}#card p{margin:0}#card .do{background:#f6e6b4;border-radius:8px;padding:12px;display:grid;gap:10px}#card .real{color:#54434d;font-size:15px}#card .x{background:#e9e2d2;color:#1c0f18}
 #re{font-size:18px;min-height:52px}
+#card.vc{padding:12px}#card.vc .vh{display:flex;align-items:center;gap:10px}#card.vc h2{flex:1}#card.vc .vh button{padding:6px 10px;min-height:38px}#card.vc .x{background:#e9e2d2;color:#1c0f18;font-size:16px;padding:6px 11px}
+#pl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -12px;padding:2px 12px 4px;-webkit-overflow-scrolling:touch}#pl button{flex:none;width:104px;background:#f3ecdb;color:#1c0f18;padding:5px;display:grid;gap:1px;scroll-snap-align:start;border:2px solid transparent}#pl button[aria-pressed=true]{border-color:#1c3fd0;background:#fff}#pl img{width:100%;aspect-ratio:96/56;object-fit:contain;border-radius:3px;background:#347cb0}#pl b{font:400 15px/1.15 Anton,sans-serif}#pl span{font-size:11px;color:#6a5a4a;line-height:1.1}
+#card.vc .vr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#card.vc .vr>span{font-weight:700;min-width:46px}#card.vc .vr>div{display:flex;gap:6px;flex-wrap:wrap}#card.vc .vr button{background:#e9e2d2;color:#1c0f18;padding:7px 11px}#card.vc .vr [aria-pressed=true]{background:#1c0f18;color:#fff}#card.vc>p{margin:0;font-size:14px;color:#54434d}
 #tools{display:flex;flex-wrap:wrap;justify-content:flex-end}#pm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pm button{background:#e9e2d2;color:#1c0f18}@media(pointer:coarse){#zi,#zo{display:none}}
 #rank{padding:6px 9px;font-size:13px;min-width:138px}#rank div{line-height:1.45;gap:6px}#rank i{width:10px;height:10px}#rank p{margin:4px -9px -6px;padding:5px 9px 6px;font-size:13px;line-height:1.25}#rank p b{font-size:16px}#rank u{height:4px;margin-top:4px}
 #bar{padding:8px 12px 0}#tr{font-size:22px}#gr,#snd{font-size:15px}.tk{height:8px;margin-top:5px}#sl{height:38px;display:block}
@@ -61,6 +64,6 @@ button{font:600 15px/1.2 LF,sans-serif;min-height:44px;border:0;border-radius:6p
 <div id="kinds" hidden></div><div id="card" role="dialog" hidden></div>
 <div id="end" hidden><div><h1 id="eh"></h1><div id="es"></div><div id="ep"></div><div id="ec"><p id="ef"></p><p id="er"></p><p id="eb"></p></div><div id="rv" hidden><canvas id="rc"></canvas><p id="rt"></p><div id="ra"></div></div><button id="fw"></button><button id="sh" hidden></button><button id="re"></button><button id="ot"></button></div></div>
 <div id="lv" hidden></div>
-<script src="/snow.js?v=7"></script>
+<script src="/snow.js?v=8"></script>
 </body>
 </html>
