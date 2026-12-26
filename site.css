@@ -159,3 +159,4 @@ details summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;alig
 
 .wall>.wsnow{background:#347cb0;background:#1f5f8f;color:#fff}.wsnow .btn{background:#fff;color:#1c0f18;box-shadow:none}.wsnow img{width:100%;height:auto;aspect-ratio:25/14;object-fit:cover;border-radius:8px;display:block}
 @media(min-width:900px){.wsnow{grid-column:1/-1;grid-template-columns:5fr 6fr;grid-template-rows:auto auto 1fr;column-gap:48px}.wsnow>*{grid-column:1}.wsnow .btn{align-self:start}.wsnow img{grid-column:2;grid-row:1/4}}
+.legal>div{display:grid;gap:14px}
