@@ -2,6 +2,7 @@
 <html lang="el" data-lang="el" data-page="home">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Play the Archive</title>
 <meta name="description" content="Μικρά παιχνίδια ιστορίας για απάτες, άλυτες υποθέσεις και παλιές αυτοκρατορίες.">
@@ -25,18 +26,18 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/app.webmanifest">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=9">
 </head>
 <body>
 <header><a class="brand" href="/el" data-go="home">Play the Archive</a><button id="me"></button><label><span class="sr" data-t="lang">Γλώσσα</span><select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="el">Ελληνικά</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="hi">हिन्दी</option><option value="zh">简体中文</option></select></label><nav class="nav"><a href="/el-daily" data-go="daily" data-t="nd">Φάκελοι της ημέρας</a><a href="/snow-and-monsoon" data-sn>Snow and Monsoon</a><a href="/el-hoax-and-crosses" data-go="play">Hoax and Crosses</a><a href="/el-album" data-go="album" data-t="nab">Άλμπουμ</a></nav></header>
 <main class="col" data-p="home"><h1>Play the Archive</h1><p data-t="tag">Μικρά παιχνίδια ιστορίας για απάτες, άλυτες υποθέσεις και παλιές αυτοκρατορίες.</p><p id="hs" role="status"></p><div class="wall">
 <a class="wday" href="/el-daily" data-go="daily"><small id="hno"></small><h2 data-t="nd">Φάκελοι της ημέρας</h2><p data-t="dl">Τρεις ιστορίες την ημέρα, ίδιες για όλους. Κάθε μία έχει μια ερώτηση και μετά βρίσκεις τη χρονιά της.</p><span class="btn" id="hd">Άνοιξε τους σημερινούς φακέλους</span><div class="tabs" id="hf"></div></a>
-<a class="wsnow" href="/snow-and-monsoon" data-sn><h2>Snow and Monsoon</h2><p data-t="sn">Κατάκτησε εδάφη σε έντεκα παλιούς χάρτες, από την Ιαπωνία του 1570 ως τη Χαβάη του 1790. Το χιόνι και η βροχή κρίνουν ποιος θα τα κρατήσει. Υπάρχει και ένας χάρτης όλου του κόσμου του 1450. (Στα αγγλικά)</p><span class="btn" data-t="pg">Παίξε</span><img src="/snow.webp" alt="" width="1000" height="560" loading="lazy"></a>
+<a class="wsnow" href="/snow-and-monsoon" data-sn><h2>Snow and Monsoon</h2><p data-t="sn">Κατάκτησε εδάφη σε δώδεκα παλιούς χάρτες, από την Ιαπωνία του 1570 ως τη Χαβάη του 1790. Το χιόνι και η βροχή κρίνουν ποιος θα τα κρατήσει. Υπάρχει και ένας χάρτης όλου του κόσμου του 1450. (Στα αγγλικά)</p><span class="btn" data-t="pg">Παίξε</span><img src="/snow.webp" alt="" width="1000" height="560" loading="lazy"></a>
 <a class="wgame" href="/el-hoax-and-crosses" data-go="play"><h2>Hoax and Crosses</h2><p data-t="gl">Τρίλιζα με μια παράξενη ιστορία πίσω από κάθε τετράγωνο.</p><div class="case" id="hb" aria-hidden="true"></div><span class="btn" data-t="pg">Παίξε</span></a>
 <a class="walb" href="/el-album" data-go="album"><h2 data-t="nab">Άλμπουμ</h2><p data-t="al">Κάθε ιστορία που κρίνεις σωστά γίνεται πρωτοσέλιδο στο άλμπουμ σου.</p><div class="fps" id="ha"></div><b id="hc"></b><span class="meter"><i id="hm"></i></span><span class="btn" data-t="pa">Άνοιξε το άλμπουμ</span></a></div></main>
 <dialog id="dlg" aria-labelledby="dh"><div class="sheet" id="sheet"></div></dialog>
 <footer><div><p data-t="f1">Οι ιστορίες είναι γραμμένες με δικά μας λόγια. Κάθε απάντηση παραπέμπει σε πηγή για να την ελέγξεις.</p><p><span data-t="f3">Όλα ελέγχθηκαν με προσοχή, αλλά μπορεί να υπάρχουν λάθη.</span> <a href="mailto:teofilos.chatzistamatis@fu-berlin.de" data-t="f4">Αναφορά λάθους</a></p><p data-t="f5">Οι πηγές οδηγούν σε ιστοσελίδες τρίτων, που ευθύνονται οι ίδιοι για το περιεχόμενό τους.</p><p data-t="f2">Χωρίς cookies και χωρίς παρακολούθηση. Η πρόοδος και οι ρυθμίσεις μένουν σε αυτόν τον browser.</p><p>© 2026 Teofilos Chatzistamatis. <span data-t="f6">Με επιφύλαξη παντός δικαιώματος.</span></p><nav><a href="https://chatzistamatis.de/" data-t="made">Από τον Teofilos Chatzistamatis</a><a href="https://chatzistamatis.de/impressum.html">Impressum</a><a href="/privacy" data-t="pri">Απόρρητο</a></nav></div></footer>
-<script src="/core.js?v=5"></script>
-<script src="/home.js?v=5"></script>
+<script src="/core.js?v=10"></script>
+<script src="/home.js?v=9"></script>
 </body>
 </html>
